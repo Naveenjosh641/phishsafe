@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-fullscreen">
+
+    <div class="glass">
+
+        <h2 class="login-title">Threat Detection System</h2>
+
+        <input type="text" id="urlInput" class="form-control cyber-input mb-3" placeholder="Enter URL">
+
+        <button onclick="scanURL()" class="btn btn-cyber w-100 mb-3">Scan URL</button>
+
+        <hr>
+
+        <input type="file" id="fileInput" class="form-control cyber-input mb-3">
+
+        <button onclick="scanFile()" class="btn btn-cyber w-100">Scan File</button>
+
+        <div id="resultBox" class="mt-4 text-center"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showSafe() {
+    document.body.classList.remove("unsafe-mode");
+    document.body.classList.add("safe-mode");
+
+    document.getElementById("resultBox").innerHTML =
+        "<h3 style='color:#00ff88;'>✔ SAFE ✔</h3>";
+}
+
+function showUnsafe() {
+    document.body.classList.remove("safe-mode");
+    document.body.classList.add("unsafe-mode");
+
+    document.getElementById("resultBox").innerHTML =
+        "<h3 style='color:red;'>⚠ DANGER ⚠</h3>";
+}
+
+function scanURL() {
+    let url = document.getElementById("urlInput").value;
+
+    if (url.includes("malware") || url.includes("attack")) {
+        showUnsafe();
+    } else {
+        showSafe();
+    }
+}
+
+function scanFile() {
+    let file = document.getElementById("fileInput").value;
+
+    if (file.includes(".exe")) {
+        showUnsafe();
+    } else {
+        showSafe();
+    }
+}
+
+</script>
+
+{% endblock %}

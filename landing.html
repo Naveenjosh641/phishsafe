@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-fullscreen">
+
+    <!-- 3D Shield -->
+    <div class="shield-container">
+        <div class="shield3d"></div>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="cyber-main-title">
+        Phishsafe AI
+    </h1>
+
+    <!-- Typewriter Subtitle -->
+    <h3 id="typewriter" class="cyber-subtitle"></h3>
+
+    <!-- Animated Scan Line -->
+    <div class="scan-line"></div>
+
+</div>
+
+
+<!-- ================= TYPEWRITER SCRIPT ================= -->
+
+<script>
+const text = "AI Powered URL & File Threat Detection System";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+window.onload = function() {
+    typeWriter();
+};
+</script>
+
+{% endblock %}
